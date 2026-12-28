@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senga savollarim bor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;padding:20px;overflow-x:hidden;background:linear-gradient(160deg,#ffe3ea,#ffc9da,#ffe9f0);color:#4a0f2b;font:18px/1.5 'Segoe UI',sans-serif}
+main{margin:auto;width:100%;max-width:420px;text-align:center;position:relative;z-index:1}
+h1{font-size:28px}
+button{display:block;width:100%;margin:12px 0;padding:15px;border:2px solid #d6336c;border-radius:30px;background:#fff;color:#4a0f2b;font:bold 17px 'Segoe UI',sans-serif;cursor:pointer;transition:transform .25s}
+.chiq>*{animation:chiq .5s ease both}
+.katta{font-size:72px}
+.xat{background:#fff;padding:24px;border-radius:12px;text-align:left;white-space:pre-wrap;box-shadow:0 12px 30px #d6336c40}
+.yurak{position:fixed;bottom:-40px;color:#d6336c;opacity:.35;pointer-events:none;animation:uch 8s linear forwards}
+@keyframes chiq{from{opacity:0;transform:translateY(24px)}}
+@keyframes uch{to{transform:translateY(-115vh) rotate(40deg)}}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+// XATNI SHU YERGA YOZING
+const XAT = `Jonim, javoblaring uchun rahmat.
+Men seni juda yaxshi ko‘raman ❤️`;
+
+// "~" bilan boshlangan javob qochadi
+const S = [
+  ["Meni yaxshi ko‘rasanmi?", ["Ha", "Juda ham", "~Yo‘q"]],
+  ["Menda senga nima eng ko‘p yoqadi?", ["Tabassuming", "Mehribonliging", "Hammasi"]],
+  ["Meni sog‘inasanmi?", ["Ha, har kuni", "Har daqiqada", "Hozir ham"]],
+  ["Ideal uchrashuvimiz qanday bo‘ladi?", ["Oqshomgi sayr", "Shirin kafe", "Sen bilan har qayer"]],
+  ["Xafa bo‘lsang, nima qilay?", ["Quchoqlab qo‘y", "Shirinlik olib kel", "Yonimda bo‘l"]],
+  ["Doim yonimda bo‘lasanmi?", ["Albatta", "Bir umr", "~Yo‘q"]]
+];
+const m = document.getElementById("m");
+let i = -1;
+
+function el(tag, matn, sinf = "") {
+  const e = document.createElement(tag);
+  e.textContent = matn;
+  e.className = sinf;
+  m.append(e);
+  return e;
+}
+
+function chiz() {
+  m.textContent = "";
+  m.className = "";
+  void m.offsetWidth;
+  m.className = "chiq";
+  if (i < 0) {
+    el("div", "💌", "katta");
+    el("h1", "Senga bir nechta savolim bor");
+    el("button", "Boshlash").onclick = () => { i = 0; chiz(); };
+  } else if (i < S.length) {
+    el("h1", S[i][0]);
+    S[i][1].forEach((v, n) => {
+      const b = el("button", "ABC"[n] + ") " + v.replace("~", ""));
+      if (v.startsWith("~")) {
+        b.style.animation = "none";
+        b.onpointerenter = b.onclick = () => {
+          b.style.transform = `translate(${Math.random() * 120 - 60}px, ${Math.random() * 100 - 20}px)`;
+        };
+      } else {
+        b.onclick = () => { i++; chiz(); };
+      }
+    });
+  } else {
+    el("div", "💞", "katta");
+    el("h1", "Senga xat bor");
+    el("button", "Xatni ochish").onclick = () => {
+      m.textContent = "";
+      el("div", XAT, "xat");
+    };
+  }
+}
+
+setInterval(() => {
+  const y = document.createElement("span");
+  y.className = "yurak";
+  y.textContent = "♥";
+  y.style.left = Math.random() * 95 + "vw";
+  y.style.fontSize = 14 + Math.random() * 22 + "px";
+  y.onanimationend = () => y.remove();
+  document.body.append(y);
+}, 600);
+
+chiz();
+</script>
+</body>
+</html>
